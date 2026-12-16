@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mysql:latest
+    env_file: .env
+    volumes:
+      - pong-volume:/var/lib/mysql
+
+  back:
+    build: .
+    env_file: .env
+
+  front:
+    build: ../Pong-front
+    environment:
+      API_PROXY_TARGET: http://back:4000
+    ports:
+      - "3000:3000"
+
+volumes:
+  pong-volume:
