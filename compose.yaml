@@ -1,9 +1,9 @@
 services:
   db:
-    image: mysql:latest
+    image: postgres:17
     env_file: .env
     volumes:
-      - pong-volume:/var/lib/mysql
+      - pong-pgdata:/var/lib/postgresql/data
 
   back:
     build: .
@@ -17,4 +17,4 @@ services:
       - "3000:3000"
 
 volumes:
-  pong-volume:
+  pong-pgdata:
